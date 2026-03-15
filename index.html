@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Balon Patlatma Oyunu</title>
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background-color: #87ceeb; /* gökyüzü rengi */
+  }
+  #score {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-size: 24px;
+    color: white;
+    text-shadow: 1px 1px 2px black;
+  }
+  .balloon {
+    position: absolute;
+    width: 50px;
+    height: 70px;
+    background-color: red;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    cursor: pointer;
+    animation: floatUp linear;
+  }
+  @keyframes floatUp {
+    from { transform: translateY(0); }
+    to { transform: translateY(-1000px); }
+  }
+</style>
+</head>
+<body>
+
+<div id="score">Puan: 0</div>
+
+<script>
+let score = 0;
+const colors = ["red","blue","green","yellow","purple","orange"];
+const body = document.body;
+
+// Balon oluşturma fonksiyonu
+function createBalloon() {
+  const balloon = document.createElement("div");
+  balloon.className = "balloon";
+  balloon.style.backgroundColor = colors[Math.floor(Math.random()*colors.length)];
+  balloon.style.left = Math.random() * (window.innerWidth - 50) + "px";
+  balloon.style.top = window.innerHeight + "px";
+  balloon.style.animationDuration = (4 + Math.random()*3) + "s"; // 4-7 saniye
+  body.appendChild(balloon);
+
+  balloon.addEventListener("click", () => {
+    score++;
+    document.getElementById("score").innerText = "Puan: " + score;
+    balloon.remove();
+  });
+
+  // Balon yukarı çıkınca otomatik silinsin
+  balloon.addEventListener("animationend", () => {
+    balloon.remove();
+  });
+}
+
+// Her yarım saniyede yeni balon
+setInterval(createBalloon, 500);
+</script>
+
+</body>
+</html>
